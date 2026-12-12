@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatchMind AI</title>
+<style>
+:root{--bg:#080e1b;--panel:#121c30;--line:#263752;--muted:#9baac2;--text:#f4f7ff;--blue:#6aa8ff;--green:#35d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172b4a 0,#080e1b 43%);color:var(--text);font:15px system-ui,Arial}
+header{padding:18px max(18px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:21px}.logo span{color:var(--blue)}.tag{font-size:11px;color:#86e6c5;border:1px solid #285c50;border-radius:30px;padding:7px 10px}
+main{max-width:1160px;margin:auto;padding:28px 18px}.intro h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px}.muted{color:var(--muted);line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.card{background:linear-gradient(150deg,#15223a,#10192b);border:1px solid var(--line);border-radius:15px;padding:17px}.stat b{font-size:24px;display:block}.stat small{color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select,button{width:100%;border:1px solid var(--line);background:#0a1324;color:var(--text);padding:12px;border-radius:9px;font:inherit}
+button{background:#2869c6;border:0;font-weight:750;cursor:pointer;margin-top:14px}button:hover{background:#347ee0}
+.result{display:none;margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#0a1426}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.probs div{text-align:center;background:#172642;border-radius:9px;padding:10px}.probs b{display:block;font-size:21px}.probs small,.fine{color:var(--muted);font-size:12px}
+.track{display:flex;height:12px;overflow:hidden;border-radius:20px;background:#263752;margin-top:14px}.track i:nth-child(1){background:#4288ee}.track i:nth-child(2){background:#a68df0}.track i:nth-child(3){background:#35c997}
+.full{grid-column:1/-1}.competition{display:flex;flex-wrap:wrap;gap:8px}.competition span{background:#1a2943;border:1px solid #304362;padding:8px 10px;border-radius:30px;font-size:12px}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><div class="logo">MATCHMIND <span>AI</span></div><div class="tag">PERSONAL FOOTBALL LAB</div></header>
+<main>
+<div class="intro"><h1>Football Intelligence Centre</h1><div class="muted">Your personal match analysis and probability dashboard.</div></div>
+<div class="stats">
+<div class="stat"><b>08</b><small>Competitions</small></div>
+<div class="stat"><b id="count">—</b><small>Historical matches loaded</small></div>
+<div class="stat"><b>1X2</b><small>Match outcome estimates</small></div>
+<div class="stat"><b id="model">Poisson</b><small>Current prediction model</small></div>
+</div>
+<div class="columns">
+<section class="card"><h2>Match prediction</h2>
+<label>Competition</label><select id="league">{% for c in competitions %}<option>{{c}}</option>{% endfor %}</select>
+<label>Home team</label><input id="home" placeholder="e.g. Arsenal">
+<label>Away team</label><input id="away" placeholder="e.g. Liverpool">
+<label>Home expected goals override (optional)</label><input id="hxg" type="number" min=".1" max="5" step=".1" placeholder="Use historical estimate">
+<label>Away expected goals override (optional)</label><input id="axg" type="number" min=".1" max="5" step=".1" placeholder="Use historical estimate">
+<button onclick="runPrediction()">Calculate probabilities</button>
+<div class="result" id="result"><b id="fav"></b><div class="track"><i id="bh"></i><i id="bd"></i><i id="ba"></i></div>
+<div class="probs"><div><b id="ph">—</b><small>Home win</small></div><div><b id="pd">—</b><small>Draw</small></div><div><b id="pa">—</b><small>Away win</small></div></div>
+<p class="fine" id="score"></p><p class="fine" id="explain"></p></div>
+</section>
+<section class="card"><h2>Historical data import</h2><p class="muted">Upload a CSV containing previous match results. Required column names:</p>
+<p class="fine">date, league, home_team, away_team, home_goals, away_goals</p>
+<input type="file" id="csv" accept=".csv"><button onclick="importCSV()">Import CSV data</button><p id="uploadMsg" class="fine"></p>
+<hr style="border-color:var(--line);margin:20px 0"><h2>System status</h2><p id="status" class="fine">Checking…</p>
+<p class="fine">Live scores, player injuries, confirmed line-ups and odds are not connected in this initial release. No live information is invented.</p></section>
+<section class="card full"><h2>Supported competitions</h2><div class="competition">{% for c in competitions %}<span>{{c}}</span>{% endfor %}</div><p class="fine">Link access: anyone who has the website URL can open it. Do not upload private or sensitive information.</p></section>
+</div></main>
+<script>
+async function refresh(){try{const r=await fetch('/api/status'),d=await r.json();document.getElementById('count').textContent=d.historical_matches;document.getElementById('status').textContent=`Database: ${d.historical_matches} matches · Live feed: ${d.live_data} · ${d.note}`}catch(e){document.getElementById('status').textContent='Unable to reach the server.'}}
+async function runPrediction(){const body={league:document.getElementById('league').value,home:document.getElementById('home').value,away:document.getElementById('away').value,hxg:document.getElementById('hxg').value,axg:document.getElementById('axg').value};const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok){alert(d.error);return}
+document.getElementById('result').style.display='block';document.getElementById('fav').textContent=d.favourite+' has the highest estimated probability';
+[['ph',d.home],['pd',d.draw],['pa',d.away]].forEach(([id,v])=>document.getElementById(id).textContent=v+'%');
+[['bh',d.home],['bd',d.draw],['ba',d.away]].forEach(([id,v])=>document.getElementById(id).style.width=v+'%');
+document.getElementById('score').textContent=`Most likely score: ${d.score} · Expected goals: ${d.expected_home} – ${d.expected_away}`;
+document.getElementById('explain').textContent=d.explanation}
+async function importCSV(){const f=document.getElementById('csv').files[0];if(!f){document.getElementById('uploadMsg').textContent='Select a CSV file first.';return}
+const fd=new FormData();fd.append('file',f);const r=await fetch('/api/import',{method:'POST',body:fd});const d=await r.json();document.getElementById('uploadMsg').textContent=d.message||d.error;refresh()}
+refresh();
+</script></body></html>
