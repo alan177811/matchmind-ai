@@ -16,6 +16,87 @@ main{min-width:0;padding:22px 25px 38px}.hero{min-height:205px;border:1px solid 
 @media(max-width:720px){.topbar{height:68px;padding:0 13px}.brandmark{width:43px;height:43px;font-size:24px}.brandname{font-size:20px}.tagline{font-size:9px}.nav{display:none}.mobile-menu{display:block}.shell{display:block}.sidebar{display:none;border-right:0;border-bottom:1px solid var(--line);padding:13px}.sidebar.open{display:block}.league-list{grid-template-columns:1fr 1fr}.side-note{display:none}main{padding:14px 12px 28px}.hero{min-height:170px;padding:22px 20px}.hero:after{right:2%;font-size:95px;opacity:.55}.hero h1{font-size:36px}.hero h2{font-size:16px;max-width:75%}.hero p{font-size:11px}.top-grid{margin-top:12px}.match-form{grid-template-columns:1fr 1fr}.lower-grid{grid-template-columns:1fr}.premium-card{grid-column:auto}.card-head{padding:12px 13px}.feature-body{padding:13px}.prob strong{font-size:21px}.recent-row{grid-template-columns:60px 1fr auto}.section-head h2{font-size:15px}}
 @media(max-width:390px){.match-form{grid-template-columns:1fr}.form-actions{grid-column:auto;flex-wrap:wrap}.hero h1{font-size:31px}.prob-grid{gap:5px}.prob{padding:9px 4px}.prob strong{font-size:19px}}
 </style>
+
+<style>
+:root {
+  --mm-purple: #b44cff;
+  --mm-bg: #080612;
+}
+
+html, body {
+  background: var(--mm-bg) !important;
+  color: #f8f2ff;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Purple stadium atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, #7625b866, transparent 55%),
+    radial-gradient(ellipse at 10% 30%, #35105e88, transparent 45%),
+    linear-gradient(180deg, #10071e, #080612 80%);
+  animation: purpleGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes purpleGlow {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+/* Dashboard cards */
+.card, .match-card, .prediction-card {
+  transition: .3s ease;
+  border: 1px solid #8b35bd55;
+}
+
+.card:hover, .match-card:hover, .prediction-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mm-purple);
+  box-shadow: 0 0 25px #b44cff40;
+}
+
+/* Live indicator */
+.live, .live-badge {
+  color: #d79aff !important;
+  animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+  50% { opacity: .45; }
+}
+
+/* Buttons */
+button {
+  transition: .25s ease;
+}
+
+button:hover {
+  box-shadow: 0 0 18px #b44cff66;
+  transform: translateY(-2px);
+}
+
+/* Progress bars */
+progress {
+  accent-color: var(--mm-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
