@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import math, os
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 BASE = Path(__file__).resolve().parent
 DATA_DIR = BASE / "data"
 DATA_DIR.mkdir(exist_ok=True)
