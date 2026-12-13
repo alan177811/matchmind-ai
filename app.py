@@ -140,11 +140,12 @@ def status():
     df = load_matches()
     result = api_get('status', cache_seconds=60)
 
-    connected = (
+        connected = (
         'error' not in result
         and not result.get('errors')
         and isinstance(result.get('response'), dict)
-and bool(result['response'].get('subscription', {}).get('active'))
+        and bool(result['response'].get('subscription', {}).get('active'))
+        )
 
     return jsonify(
         historical_matches=int(len(df)),
