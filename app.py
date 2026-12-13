@@ -4,6 +4,67 @@ import pandas as pd
 import math
 import os
 
+import json
+import time
+import urllib.request
+import urllib.parse
+import urllib.error
+from datetime import datetime
+
+# API-FOOTBALL CONNECTION
+API_KEY = os.environ.get("APIFOOTBALL_KEY", "")
+API_BASE = "https://v3.football.api-sports.io"
+
+API_LEAGUES = {
+    "Premier League": 39,
+    "La Liga": 140,
+    "Bundesliga": 78,
+    "Serie A": 135,
+    "Ligue 1": 61,
+    "Champions League": 2,
+    "Europa League": 3,
+    "Indian Super League": 323
+}
+
+API_CACHE = {}
+
+def api_get(endpoint, params=None, cache_seconds=300):
+    if not API_KEY:
+        return {"error": "APIFOOTBALL_KEY is missing in Render."}
+
+    params = params or {}
+    cache_key = (endpoint, tuple(sorted(params.items())))
+    now = time.time()
+
+    cached = API_CACHE.get(cache_key)
+    if cached and now - cached["time"] < cache_seconds:
+        return cached["data"]
+
+    query = urllib.parse.urlencode(params)
+    url = f"{API_BASE}/{endpoint}"
+    if query:
+        url += "?" + query
+
+    req = urllib.request.Request(
+        url,
+        headers={"x-apisports-key": API_KEY},
+        method="GET"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+        API_CACHE[cache_key] = {"time": now, "data": data}
+        return data
+
+    except Exception as exc:
+        return {"error": str(exc)}
+
+def current_season():
+    today = datetime.now()
+    return today.year if today.month >= 7 else today.year - 1
+
 app = Flask(__name__, template_folder='.')
 app.config['MAX_CONTENT_LENGTH'] = 12 * 1024 * 1024
 BASE = Path(__file__).resolve().parent
@@ -73,13 +134,27 @@ def health():
     return jsonify(status='ok', app='MatchMind AI')
 
 
+
 @app.route('/api/status')
 def status():
     df = load_matches()
-    return jsonify(historical_matches=int(len(df)), competitions=COMPETITIONS,
-                   model='Poisson baseline', live_data='Not connected',
-                   note='Live fixtures, injuries, line-ups and odds are not connected. Free hosting may not preserve uploaded files after a restart or redeploy.')
+    result = api_get('status', cache_seconds=60)
 
+    connected = (
+        'error' not in result
+        and not result.get('errors')
+        and isinstance(result.get('response'), dict)
+and bool(result['response'].get('subscription', {}).get('active'))
+
+    return jsonify(
+        historical_matches=int(len(df)),
+        competitions=COMPETITIONS,
+        model='Poisson baseline',
+        api_configured=bool(API_KEY),
+        live_data='Connected' if connected else 'Connection unavailable',
+        note='API connection checked. Live fixtures and standings are being integrated.'
+    )
+    
 
 @app.route('/api/overview')
 def overview():
@@ -91,6 +166,102 @@ def overview():
                 counts[league] = int(count)
     return jsonify(competitions=counts, total_matches=int(len(df)))
 
+
+@app.route('/api/fixtures')
+def fixtures():
+    league_name = request.args.get('league', '')
+    if league_name and league_name not in API_LEAGUES:
+        return jsonify(error='Unsupported competition.'), 400
+
+    selected = {league_name: API_LEAGUES[league_name]} if league_name else API_LEAGUES
+
+    all_matches = []
+    errors = []
+
+    for name, league_id in selected.items():
+        data = api_get(
+            'fixtures',
+            {'league': league_id, 'season': current_season(), 'last': 5, 'next': 10},
+            cache_seconds=300
+        )
+
+        if 'error' in data or data.get('errors'):
+            errors.append(name)
+            continue
+
+        for item in data.get('response', []):
+            fixture = item.get('fixture', {})
+            teams = item.get('teams', {})
+            goals = item.get('goals', {})
+            league = item.get('league', {})
+
+            all_matches.append({
+                'id': fixture.get('id'),
+                'league': name,
+                'date': fixture.get('date'),
+                'status': fixture.get('status', {}).get('short'),
+                'elapsed': fixture.get('status', {}).get('elapsed'),
+                'home_team': teams.get('home', {}).get('name'),
+                'away_team': teams.get('away', {}).get('name'),
+                'home_logo': teams.get('home', {}).get('logo'),
+                'away_logo': teams.get('away', {}).get('logo'),
+                'home_goals': goals.get('home'),
+                'away_goals': goals.get('away'),
+                'venue': fixture.get('venue', {}).get('name')
+            })
+
+    all_matches.sort(key=lambda x: x.get('date') or '')
+
+    return jsonify(
+        matches=all_matches,
+        total=len(all_matches),
+        errors=errors,
+        source='API-Football'
+    )
+    
+@app.route('/api/standings')
+def standings():
+    league_name = request.args.get('league', '')
+
+    if league_name not in API_LEAGUES:
+        return jsonify(error='Select a supported competition.'), 400
+
+    data = api_get(
+        'standings',
+        {
+            'league': API_LEAGUES[league_name],
+            'season': current_season()
+        },
+        cache_seconds=3600
+    )
+
+    if 'error' in data or data.get('errors'):
+        return jsonify(error='Could not retrieve standings.', details=data.get('errors', data.get('error'))), 502
+
+    response = data.get('response', [])
+    if not response:
+        return jsonify(league=league_name, standings=[])
+
+    groups = response[0].get('league', {}).get('standings', [])
+    table = []
+
+    for group in groups:
+        for item in group:
+            team = item.get('team', {})
+            table.append({
+                'rank': item.get('rank'),
+                'team': team.get('name'),
+                'logo': team.get('logo'),
+                'played': item.get('all', {}).get('played'),
+                'win': item.get('all', {}).get('win'),
+                'draw': item.get('all', {}).get('draw'),
+                'lose': item.get('all', {}).get('lose'),
+                'goals_for': item.get('all', {}).get('goals', {}).get('for'),
+                'goals_against': item.get('all', {}).get('goals', {}).get('against'),
+                'points': item.get('points')
+            })
+
+    return jsonify(league=league_name, standings=table)
 
 @app.route('/api/recent')
 def recent():
