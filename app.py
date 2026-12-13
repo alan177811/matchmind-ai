@@ -135,17 +135,18 @@ def health():
 
 
 
+
 @app.route('/api/status')
 def status():
     df = load_matches()
     result = api_get('status', cache_seconds=60)
 
-        connected = (
+    connected = (
         'error' not in result
         and not result.get('errors')
         and isinstance(result.get('response'), dict)
         and bool(result['response'].get('subscription', {}).get('active'))
-        )
+    )
 
     return jsonify(
         historical_matches=int(len(df)),
@@ -155,6 +156,7 @@ def status():
         live_data='Connected' if connected else 'Connection unavailable',
         note='API connection checked. Live fixtures and standings are being integrated.'
     )
+
     
 
 @app.route('/api/overview')
