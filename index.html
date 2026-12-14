@@ -1,155 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080817"><title>MatchMind AI — Football Intelligence</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090613">
+<title>MatchMind AI | Football Intelligence</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#070816;--panel:#0d1022;--panel2:#11152c;--line:#252744;--muted:#a6a8c3;--text:#f7f7ff;--purple:#8b2cff;--purple2:#c05cff;--blue:#2994ff;--green:#20d58a;--gold:#ffc83d;--red:#ff425e;--shadow:0 18px 55px #0008}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#25104b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #24213c;background:#090918ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:13px;min-width:260px}.brandmark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#32105f,#10152d);border:1px solid #7729d9;display:grid;place-items:center;font-size:29px;box-shadow:0 0 24px #8b2cff55}.brandname{font-size:25px;font-weight:900;letter-spacing:-1px}.brandname span{color:#b65cff}.tagline{font-size:11px;color:#c5c4da;margin-top:1px}.nav{display:flex;align-items:center;gap:7px}.nav a{color:#e3e2f1;text-decoration:none;padding:12px 17px;border-radius:11px;font-weight:600;white-space:nowrap}.nav a.active,.nav a:hover{background:linear-gradient(100deg,#5a16d6,#841cff);box-shadow:0 0 22px #7b1cff77}.premium{border:1px solid #d89b00;color:#ffca38!important;border-radius:11px;padding:10px 15px;margin-left:12px;font-weight:800}.moon{font-size:22px;margin-left:18px;color:#d4d5ed}.mobile-menu{display:none;background:none;border:0;color:white;font-size:24px}
-.shell{max-width:1600px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 82px)}.sidebar{border-right:1px solid var(--line);padding:25px 17px;background:#090a19aa}.side-title{font-size:13px;text-transform:uppercase;letter-spacing:1.8px;color:#c4b7ed;font-weight:800;margin:5px 10px 17px}.side-title:before{content:'';display:inline-block;width:4px;height:17px;background:var(--purple2);margin-right:10px;vertical-align:-4px;border-radius:4px}.league-list{display:grid;gap:7px}.league{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;color:#e1e0ef;text-decoration:none;font-weight:550;transition:.2s}.league:hover,.league.selected{background:linear-gradient(90deg,#35116c88,#17152d);color:white}.league-icon{width:27px;text-align:center;font-size:20px}.side-note{margin:28px 8px 0;padding:14px;border:1px solid #32234f;border-radius:12px;background:linear-gradient(145deg,#21113c,#111326);color:#c8c4dd;font-size:11px}.side-note b{display:block;color:#fff;font-size:12px;margin-bottom:5px}
-main{min-width:0;padding:22px 25px 38px}.hero{min-height:205px;border:1px solid #42207d;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;padding:30px 5%;background:radial-gradient(ellipse at 80% 45%,#6723b8 0,transparent 34%),radial-gradient(ellipse at 58% 0%,#1a68ba 0,transparent 45%),linear-gradient(105deg,#07142e,#10102c 48%,#230b45);box-shadow:var(--shadow)}.hero:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 48px,#ffffff08 49px 50px);opacity:.7}.hero:after{content:'⚽';position:absolute;right:7%;top:50%;transform:translateY(-50%) rotate(-15deg);font-size:clamp(90px,13vw,175px);filter:drop-shadow(0 0 28px #a54dff) drop-shadow(0 12px 20px #000);opacity:.95}.hero-copy{position:relative;z-index:1}.hero h1{font-size:clamp(34px,5vw,64px);font-style:italic;letter-spacing:-2px;margin:0 0 2px;font-weight:900}.hero h1 span{background:linear-gradient(90deg,#a66aff,#e1a5ff);background-clip:text;color:transparent}.hero h2{font-size:clamp(17px,2.2vw,28px);margin:0;font-weight:800}.hero p{color:#c99aff;font-size:16px;letter-spacing:2px;margin:8px 0 0}.hero p span{color:#a33cff;padding:0 10px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section-head h2{font-size:17px;margin:0;font-weight:800}.section-head small{color:var(--muted)}.top-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.9fr);gap:15px;margin-top:15px}.card{background:linear-gradient(145deg,#11142a,#0b0d1c);border:1px solid #292b4b;border-radius:16px;box-shadow:0 10px 35px #0003;overflow:hidden}.card-head{padding:14px 17px;background:linear-gradient(90deg,#351079,#17132e 75%);border-bottom:1px solid #30264f;display:flex;justify-content:space-between;align-items:center}.card-head h2{font-size:16px;margin:0;font-weight:800}.card-head small{color:#d4cce9}.feature-body{padding:17px}.match-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.field label{display:block;color:#aaaac4;font-size:11px;font-weight:700;margin:0 0 6px;text-transform:uppercase;letter-spacing:.7px}.field input,.field select{width:100%;background:#090d1e;border:1px solid #343655;color:#f7f7ff;border-radius:9px;padding:11px 12px;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:#a34cff;box-shadow:0 0 0 3px #8b2cff22}.field input::placeholder{color:#777991}.form-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center}.primary-btn{border:0;border-radius:10px;padding:12px 18px;color:white;font-weight:800;background:linear-gradient(100deg,#6415d6,#a52cff);box-shadow:0 7px 20px #791bcb44}.primary-btn:hover{filter:brightness(1.15)}.ghost-btn{border:1px solid #383957;background:#15172b;color:#d7d5e8;border-radius:10px;padding:11px 15px}.hint{font-size:11px;color:#8f91ad;margin:12px 0 0}.result{display:none;margin-top:17px;padding:15px;border:1px solid #5d2c9d;border-radius:13px;background:linear-gradient(130deg,#20113c,#101326)}.result-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.result-top b{font-size:14px}.confidence{color:#9effc9;background:#0b392c;border:1px solid #176c4b;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.prob{border-radius:10px;padding:11px 8px;text-align:center;background:#101c37;border:1px solid #263c66}.prob:nth-child(2){background:#24133e;border-color:#6135a1}.prob:nth-child(3){background:#35121f;border-color:#873047}.prob strong{display:block;font-size:25px}.prob small{color:#b7b8d1}.prob-bar{height:8px;background:#252742;border-radius:20px;display:flex;overflow:hidden;margin-top:13px}.prob-bar i:nth-child(1){background:#258eff}.prob-bar i:nth-child(2){background:#a14cff}.prob-bar i:nth-child(3){background:#f34462}.result-note{font-size:11px;color:#b2b3cb;margin:11px 0 0;line-height:1.5}
-.analysis{padding:0 16px 13px}.analysis .section-head{padding:15px 0 12px;border-bottom:1px solid #282a45}.metric{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #22243d;gap:10px}.metric-name{display:flex;align-items:center;gap:10px;color:#e8e7f5}.metric-icon{font-size:19px;width:27px;text-align:center}.metric-value{font-weight:800;border-radius:20px;padding:5px 10px;background:#24263d;white-space:nowrap}.metric-value.green{background:#0e3c2d;color:#83ffc3}.insight{margin-top:13px;border:1px solid #6a4b12;background:linear-gradient(100deg,#2d210b,#181527);border-radius:11px;padding:12px;display:flex;gap:10px}.insight .bulb{font-size:22px}.insight b{color:#ffcb45}.insight p{font-size:11px;color:#e5dfc9;margin:3px 0 0}
-.lower-grid{display:grid;grid-template-columns:1.12fr 1fr .72fr;gap:15px;margin-top:16px}.lower-card{min-height:225px}.lower-card .card-head{background:#15142c}.empty{padding:25px 18px;text-align:center;color:#a5a6c1}.empty .empty-icon{font-size:27px;margin-bottom:7px}.empty b{display:block;color:#e7e5f4;font-size:13px;margin-bottom:4px}.empty p{font-size:11px;margin:0;line-height:1.6}.recent-list{padding:0 15px}.recent-row{display:grid;grid-template-columns:75px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #242640;font-size:12px}.recent-row:last-child{border:0}.recent-row .date{color:#a5a6c0}.recent-row .teams{font-weight:650}.recent-row .score{color:#d0a3ff;font-weight:800}.league-tabs{display:flex;gap:5px;padding:11px 12px;overflow:auto}.league-tab{border:1px solid #30324e;background:#15182d;color:#b9bad0;border-radius:8px;padding:7px 9px;font-size:10px;white-space:nowrap}.league-tab.active{background:#6717ce;color:white;border-color:#852cff}.table-wrap{overflow:auto;padding:0 12px 12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th{text-align:left;color:#9fa0ba;background:#15182b;padding:9px 7px}td{padding:10px 7px;border-bottom:1px solid #242640}td:last-child{font-weight:800;color:#d9b4ff}.premium-card{background:radial-gradient(circle at 50% 10%,#6321a7,#16112b 58%);border:1px solid #6330a1;text-align:center;padding:18px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center}.crown{font-size:37px;filter:drop-shadow(0 0 13px #ffc83d)}.premium-card h3{font-size:18px;color:#ffcf4a;margin:5px 0}.premium-card p{font-size:11px;color:#e4dcef;margin:0 0 14px}.premium-card ul{padding:0;margin:0 0 15px;list-style:none;text-align:left;font-size:11px;line-height:2}.premium-card li:before{content:'✓';color:#3aff92;font-weight:900;margin-right:8px}.premium-card button{width:100%;border:0;border-radius:9px;background:linear-gradient(90deg,#ffb900,#ffda51);color:#241900;font-weight:900;padding:10px}.premium-card button:disabled{opacity:.8;cursor:default}.footer{text-align:center;color:#747791;font-size:10px;padding:25px 0 0}
-@media(max-width:1100px){.topbar{padding:0 18px}.nav a{padding:10px 9px;font-size:12px}.brand{min-width:210px}.shell{grid-template-columns:205px minmax(0,1fr)}.lower-grid{grid-template-columns:1fr 1fr}.premium-card{grid-column:1/-1}.top-grid{grid-template-columns:1fr}.analysis{padding-bottom:16px}}
-@media(max-width:720px){.topbar{height:68px;padding:0 13px}.brandmark{width:43px;height:43px;font-size:24px}.brandname{font-size:20px}.tagline{font-size:9px}.nav{display:none}.mobile-menu{display:block}.shell{display:block}.sidebar{display:none;border-right:0;border-bottom:1px solid var(--line);padding:13px}.sidebar.open{display:block}.league-list{grid-template-columns:1fr 1fr}.side-note{display:none}main{padding:14px 12px 28px}.hero{min-height:170px;padding:22px 20px}.hero:after{right:2%;font-size:95px;opacity:.55}.hero h1{font-size:36px}.hero h2{font-size:16px;max-width:75%}.hero p{font-size:11px}.top-grid{margin-top:12px}.match-form{grid-template-columns:1fr 1fr}.lower-grid{grid-template-columns:1fr}.premium-card{grid-column:auto}.card-head{padding:12px 13px}.feature-body{padding:13px}.prob strong{font-size:21px}.recent-row{grid-template-columns:60px 1fr auto}.section-head h2{font-size:15px}}
-@media(max-width:390px){.match-form{grid-template-columns:1fr}.form-actions{grid-column:auto;flex-wrap:wrap}.hero h1{font-size:31px}.prob-grid{gap:5px}.prob{padding:9px 4px}.prob strong{font-size:19px}}
+:root{--bg:#090613;--panel:#151022;--panel2:#1d1530;--line:#302244;--purple:#a855f7;--pink:#e879f9;--muted:#a69bb8;--white:#f7f2ff;--green:#49e3a4;--red:#ff6685}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#44206d 0,transparent 42%),linear-gradient(145deg,#090613,#10091c 55%,#080510);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(191,132,255,.045) 91px 92px);z-index:-1}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:22px 28px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#c084fc,#7028bd);box-shadow:0 0 28px #a855f766;font-size:23px}.brand strong{font-size:20px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.5px;margin-top:2px}.top-actions{display:flex;align-items:center;gap:10px}.status-pill,.soft-btn{border:1px solid var(--line);background:#171023;color:#ddd2ed;border-radius:999px;padding:9px 13px;font-size:12px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}.hero{position:relative;overflow:hidden;border:1px solid #5b347c;border-radius:25px;padding:30px 32px;margin-bottom:23px;background:linear-gradient(105deg,rgba(39,20,62,.97),rgba(18,12,31,.86)),radial-gradient(circle at 80% 50%,#8b36d455,transparent 38%);box-shadow:0 18px 60px #0008,inset 0 1px #ffffff12}.hero:before{content:"";position:absolute;width:440px;height:260px;right:-70px;top:-80px;background:radial-gradient(ellipse,#b75cff66,transparent 65%);filter:blur(14px);animation:stadium 5s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;right:6%;bottom:-35px;width:340px;height:130px;border:1px solid #d6a7ff33;border-radius:50%;transform:perspective(160px) rotateX(55deg);box-shadow:0 0 40px #9b4de855,inset 0 0 35px #a855f722}.hero-content{position:relative;z-index:1;max-width:700px}.eyebrow{color:#d8a7ff;font-size:11px;letter-spacing:2.6px;font-weight:800}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.12;margin:10px 0 9px;letter-spacing:-1.2px}.hero p{color:#c2b4d2;margin:0;max-width:560px;line-height:1.6;font-size:14px}.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.tag{font-size:11px;padding:7px 11px;border:1px solid #8051a7;border-radius:999px;background:#ffffff0a;color:#e8d8f7}
+@keyframes stadium{from{opacity:.48;transform:translateY(0) scale(.9)}to{opacity:1;transform:translateY(14px) scale(1.12)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 24px}.stat{background:linear-gradient(145deg,#1b1429,#120d1d);border:1px solid var(--line);border-radius:17px;padding:15px 17px}.stat label{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;margin-top:6px}.stat span{font-size:10px;color:#c59cf0}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:18px;align-items:start}.panel{background:linear-gradient(145deg,rgba(27,20,42,.97),rgba(17,12,27,.97));border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 12px 35px #0003}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:11px}.league-tabs{display:flex;gap:8px;overflow:auto;padding:2px 1px 12px;scrollbar-width:thin}.league-tab{white-space:nowrap;border:1px solid var(--line);background:#100b1b;color:#bdb0cd;border-radius:999px;padding:8px 12px;font-size:11px;cursor:pointer;transition:.2s}.league-tab.active,.league-tab:hover{background:linear-gradient(110deg,#8b3dcc,#55218c);border-color:#b76af1;color:white;box-shadow:0 0 18px #a855f744}.match-list{display:grid;gap:11px}.match-card{background:#100c1a;border:1px solid #30223f;border-radius:15px;padding:14px;transition:.22s}.match-card:hover{border-color:#8951b4;box-shadow:0 0 22px #a855f722;transform:translateY(-2px)}.match-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-bottom:12px}.live{color:#ff7895;font-weight:800;letter-spacing:1px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.team{display:flex;align-items:center;gap:9px;min-width:0}.team.away{justify-content:flex-end;text-align:right}.team img{width:30px;height:30px;object-fit:contain}.team-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis}.score{font-size:20px;font-weight:800;white-space:nowrap}.score small{font-size:12px;color:var(--muted);font-weight:500}.match-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a2037;margin-top:12px;padding-top:10px;color:var(--muted);font-size:10px}.prob-mini{display:flex;gap:7px;color:#d7c5e9}.prob-mini b{color:#e8d5ff}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #49345e;border-radius:14px}.side-stack{display:grid;gap:18px}.select{background:#100b1b;color:#eee;border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%;font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:280px;font-size:11px}th{text-align:left;color:var(--muted);font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line)}td{padding:10px 6px;border-bottom:1px solid #292036}td:last-child,th:last-child{text-align:right}.rank{color:#d5a5ff;font-weight:800}.table-team{display:flex;align-items:center;gap:7px;white-space:nowrap}.table-team img{width:19px;height:19px;object-fit:contain}.form-grid{display:grid;gap:11px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.field input,.field select{width:100%;background:#0e0a17;color:#f4eaff;border:1px solid #3b2a4e;border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}.primary{width:100%;border:0;border-radius:11px;padding:12px;color:white;font-weight:800;background:linear-gradient(100deg,#8b36d1,#c05af1);box-shadow:0 7px 22px #933bd144;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}.prediction-result{margin-top:14px;background:#100b1b;border:1px solid #49315e;border-radius:13px;padding:13px}.prediction-result h3{font-size:13px;margin:0 0 12px}.prob-row{display:grid;grid-template-columns:46px 1fr 42px;gap:8px;align-items:center;margin:9px 0;font-size:10px;color:#d7c8e6}.bar{height:8px;background:#30233d;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b3dcc,#e879f9);width:0;transition:width .5s}.recent-list{display:grid;gap:9px}.recent-item{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding-bottom:9px;border-bottom:1px solid #2a2037}.recent-item strong{color:#e8d8f7}.footer{text-align:center;color:#786b89;font-size:10px;margin-top:25px}.notice{color:#d2b7ed;font-size:10px;line-height:1.5;margin-top:10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.side-stack .panel:last-child{grid-column:1/-1}}
+@media(max-width:600px){.shell{padding:14px 12px 32px}.topbar{margin-bottom:17px}.brand strong{font-size:17px}.top-actions .soft-btn{display:none}.hero{padding:23px 19px;border-radius:20px}.hero:after{right:-90px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:14px;border-radius:16px}.side-stack{grid-template-columns:1fr}.side-stack .panel:last-child{grid-column:auto}.team img{width:25px;height:25px}.team-name{font-size:11px}.score{font-size:18px}}
 </style>
-
-<style>
-:root {
-  --mm-purple: #b44cff;
-  --mm-bg: #080612;
-}
-
-html, body {
-  background: var(--mm-bg) !important;
-  color: #f8f2ff;
-}
-
-body {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Purple stadium atmosphere */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 0%, #7625b866, transparent 55%),
-    radial-gradient(ellipse at 10% 30%, #35105e88, transparent 45%),
-    linear-gradient(180deg, #10071e, #080612 80%);
-  animation: purpleGlow 7s ease-in-out infinite alternate;
-}
-
-@keyframes purpleGlow {
-  from { opacity: .65; }
-  to { opacity: 1; }
-}
-
-/* Dashboard cards */
-.card, .match-card, .prediction-card {
-  transition: .3s ease;
-  border: 1px solid #8b35bd55;
-}
-
-.card:hover, .match-card:hover, .prediction-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--mm-purple);
-  box-shadow: 0 0 25px #b44cff40;
-}
-
-/* Live indicator */
-.live, .live-badge {
-  color: #d79aff !important;
-  animation: livePulse 1.5s infinite;
-}
-
-@keyframes livePulse {
-  50% { opacity: .45; }
-}
-
-/* Buttons */
-button {
-  transition: .25s ease;
-}
-
-button:hover {
-  box-shadow: 0 0 18px #b44cff66;
-  transform: translateY(-2px);
-}
-
-/* Progress bars */
-progress {
-  accent-color: var(--mm-purple);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-</style>
-
 </head>
 <body>
+<div class="shell">
 <header class="topbar">
-  <button class="mobile-menu" onclick="toggleMenu()" aria-label="Open leagues">☰</button>
-  <div class="brand"><div class="brandmark">🧠⚽</div><div><div class="brandname">MatchMind <span>AI</span></div><div class="tagline">Smarter Predictions. Better Insights.</div></div></div>
-  <nav class="nav"><a class="active" href="#home">⌂ &nbsp;Home</a><a href="#predict">▥ &nbsp;Predictions</a><a href="#stats">🏆 &nbsp;Stats</a><a href="#leagues">◎ &nbsp;Leagues</a><a href="#about">ⓘ &nbsp;About</a></nav>
-  <a class="premium" href="#premium">♛ &nbsp;Premium</a><span class="moon">☾</span>
+  <div class="brand"><div class="brand-mark">⚽</div><div><strong>MatchMind AI</strong><small>FOOTBALL INTELLIGENCE</small></div></div>
+  <div class="top-actions"><span class="status-pill"><i class="status-dot" id="apiDot"></i><span id="apiStatus">Checking API</span></span><button class="soft-btn" onclick="refreshAll()">↻ Refresh</button></div>
 </header>
-<div class="shell" id="home">
-<aside class="sidebar" id="sidebar"><div class="side-title">Top Leagues</div><div class="league-list">
-{% for c in competitions %}<a class="league {% if loop.first %}selected{% endif %}" href="#predict" onclick="chooseLeague('{{c}}')"><span class="league-icon">{% if c == 'Premier League' %}♛{% elif c == 'La Liga' %}🔴{% elif c == 'Bundesliga' %}🛡️{% elif c == 'Serie A' %}🔷{% elif c == 'Ligue 1' %}🟡{% elif c == 'Champions League' %}⚽{% elif c == 'Europa League' %}🏆{% else %}🇮🇳{% endif %}</span>{{c}}</a>{% endfor %}
-</div><div class="side-note"><b>YOUR PERSONAL FOOTBALL LAB</b>Analyze historical results, explore probabilities and improve your match research.</div></aside>
-<main>
-<section class="hero"><div class="hero-copy"><h1>MatchMind <span>AI</span></h1><h2>AI-Powered Football Predictions</h2><p>Analyze <span>•</span> Predict <span>•</span> Understand</p></div></section>
-<div class="top-grid" id="predict">
-<section class="card"><div class="card-head"><h2>★ &nbsp;Featured Match · Prediction Lab</h2><small id="todayLabel">Your analysis</small></div><div class="feature-body">
-<form class="match-form" id="predictionForm" onsubmit="runPrediction(event)">
-<div class="field"><label for="league">Competition</label><select id="league">{% for c in competitions %}<option>{{c}}</option>{% endfor %}</select></div>
-<div class="field"><label for="home">Home team</label><input id="home" placeholder="e.g. Manchester City" required></div>
-<div class="field"><label for="away">Away team</label><input id="away" placeholder="e.g. Liverpool" required></div>
-<div class="field"><label for="hxg">Home expected goals (optional)</label><input id="hxg" type="number" min="0.1" max="5" step="0.1" placeholder="Use historical estimate"></div>
-<div class="field"><label for="axg">Away expected goals (optional)</label><input id="axg" type="number" min="0.1" max="5" step="0.1" placeholder="Use historical estimate"></div>
-<div class="form-actions"><button class="primary-btn" id="predictBtn" type="submit">Calculate probabilities →</button><button class="ghost-btn" type="reset" onclick="resetResult()">Reset</button></div>
-</form><p class="hint">Probabilities are calculated from your imported results or generic baseline estimates. No live team news is currently connected.</p>
-<div class="result" id="result"><div class="result-top"><b id="fav">Prediction result</b><span class="confidence" id="modelTag">POISSON MODEL</span></div><div class="prob-bar"><i id="bh"></i><i id="bd"></i><i id="ba"></i></div><div class="prob-grid"><div class="prob"><strong id="ph">—</strong><small>Home win</small></div><div class="prob"><strong id="pd">—</strong><small>Draw</small></div><div class="prob"><strong id="pa">—</strong><small>Away win</small></div></div><p class="result-note" id="score"></p><p class="result-note" id="explain"></p></div>
-</div></section>
-<section class="card analysis" id="stats"><div class="section-head"><h2>▥ &nbsp;Match Analysis</h2><small>Model output</small></div>
-<div class="metric"><span class="metric-name"><span class="metric-icon">🧠</span>Top outcome chance</span><span class="metric-value green" id="confidenceValue">—</span></div>
-<div class="metric"><span class="metric-name"><span class="metric-icon">⚽</span>Predicted Goals</span><span class="metric-value" id="goalValue">—</span></div>
-<div class="metric"><span class="metric-name"><span class="metric-icon">📈</span>Over 2.5 Goals</span><span class="metric-value" id="overValue">—</span></div>
-<div class="metric"><span class="metric-name"><span class="metric-icon">🎯</span>BTTS (Yes)</span><span class="metric-value" id="bttsValue">—</span></div>
-<div class="insight"><span class="bulb">💡</span><div><b>Match insight</b><p id="insightText">Run a prediction to see the model's key probability and goal estimates here.</p></div></div>
-</section></div>
-<div class="lower-grid">
-<section class="card lower-card"><div class="card-head"><h2>▦ &nbsp;Recent Imported Matches</h2><small id="recentCount">CSV data</small></div><div id="recentMatches" class="empty"><div class="empty-icon">📂</div><b>No historical matches loaded</b><p>Import a CSV file with previous results to populate this panel.</p></div></section>
-<section class="card lower-card" id="leagues"><div class="card-head"><h2>🏆 &nbsp;League Overview</h2><small>Imported data</small></div><div class="league-tabs" id="leagueTabs">{% for c in competitions %}<button class="league-tab {% if loop.first %}active{% endif %}" onclick="showLeague('{{c}}',this)">{{c}}</button>{% endfor %}</div><div class="table-wrap"><table><thead><tr><th>Competition</th><th>Matches</th><th>Data status</th></tr></thead><tbody id="leagueTable"><tr><td colspan="3">Loading competition data…</td></tr></tbody></table></div></section>
-<section class="card premium-card" id="premium"><div class="crown">👑</div><h3>MatchMind AI</h3><p>Personal analysis workspace</p><ul><li>Historical match predictions</li><li>Probability breakdown</li><li>CSV data import</li></ul><button type="button" disabled>PERSONAL EDITION</button></section>
+<section class="hero">
+ <div class="hero-content"><div class="eyebrow">NEXT-GEN MATCH ANALYTICS</div><h1>See the game before<br>the whistle.</h1><p>Match intelligence, live scores and probability-led football insights — all in one command centre.</p><div class="hero-tags"><span class="tag">✦ AI Match Predictions</span><span class="tag">◉ Live Match Centre</span><span class="tag">▥ League Analytics</span></div></div>
+</section>
+<section class="stats">
+ <div class="stat"><label>Competitions tracked</label><strong>08</strong><span>Across major leagues</span></div>
+ <div class="stat"><label>Historical matches</label><strong id="historyCount">—</strong><span>In connected dataset</span></div>
+ <div class="stat"><label>Live fixtures</label><strong id="liveCount">—</strong><span>When provider data is available</span></div>
+ <div class="stat"><label>Prediction engine</label><strong style="font-size:18px">Poisson</strong><span>Baseline model</span></div>
+</section>
+<div class="layout">
+ <main class="panel">
+  <div class="panel-head"><div><h2>Match centre</h2><div class="muted">Fixtures, scores and match status</div></div><span class="muted" id="matchCount">— matches</span></div>
+  <div class="league-tabs" id="leagueTabs"></div>
+  <div class="match-list" id="matchList"><div class="empty">Loading fixtures…</div></div>
+ </main>
+ <aside class="side-stack">
+  <section class="panel">
+   <div class="panel-head"><div><h2>League standings</h2><div class="muted">Current table from data provider</div></div></div>
+   <select class="select" id="standingsLeague" aria-label="Standings competition"></select>
+   <div class="table-wrap" style="margin-top:10px" id="standingsTable"><div class="empty">Choose a competition to load standings.</div></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h2>Match predictor</h2><div class="muted">Estimate the 1X2 outcome</div></div></div>
+   <form class="form-grid" id="predictForm">
+    <div class="field"><label for="predLeague">COMPETITION</label><select id="predLeague"></select></div>
+    <div class="field"><label for="homeTeam">HOME TEAM</label><input id="homeTeam" placeholder="e.g. Arsenal" required></div>
+    <div class="field"><label for="awayTeam">AWAY TEAM</label><input id="awayTeam" placeholder="e.g. Liverpool" required></div>
+    <button class="primary" id="predictButton">Generate prediction →</button>
+   </form>
+   <div id="predictionOutput" aria-live="polite"></div>
+   <div class="notice">Predictions are statistical estimates, not guarantees. Actual performance depends on team news and match conditions.</div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h2>Recent results</h2><div class="muted">Latest completed fixtures returned by API</div></div></div>
+   <div class="recent-list" id="recentList"><div class="empty">Recent results appear when fixture data is available.</div></div>
+  </section>
+ </aside>
 </div>
-<section class="card" style="margin-top:16px;padding:16px" id="about"><div class="section-head"><h2>📁 &nbsp;Historical Data Import</h2><small>CSV upload</small></div><p class="hint" style="font-size:12px;margin:0 0 12px">Required columns: date, league, home_team, away_team, home_goals, away_goals. Competition names must match the supported list.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input style="max-width:340px;background:#090d1e;border:1px solid #343655;color:#fff;border-radius:9px;padding:10px" type="file" id="csv" accept=".csv"><button class="primary-btn" type="button" onclick="importCSV()">Import CSV data ↑</button></div><p class="hint" id="uploadMsg" aria-live="polite"></p><p class="hint" id="status">Checking system status…</p></section>
-<div class="footer">MATCHMIND AI · PERSONAL FOOTBALL ANALYSIS · Predictions are estimates, not guarantees.</div>
-</main></div>
+<div class="footer">MATCHMIND AI · PRIVATE DASHBOARD · DATA AVAILABILITY DEPENDS ON YOUR API PLAN</div>
+</div>
 <script>
+const LEAGUES=['All competitions','Indian Super League','Premier League','La Liga','Bundesliga','Serie A','Ligue 1','Europa League','Champions League'];
+let selectedLeague='All competitions';
 const $=id=>document.getElementById(id);
-function toggleMenu(){$('sidebar').classList.toggle('open')}
-function chooseLeague(name){$('league').value=name;document.querySelectorAll('.league').forEach(a=>a.classList.toggle('selected',a.textContent.trim().endsWith(name)));}
-function resetResult(){$('result').style.display='none';['confidenceValue','goalValue','overValue','bttsValue'].forEach(id=>$(id).textContent='—');$('insightText').textContent='Run a prediction to see the model estimates here.'}
-function poisson(k,lambda){let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p}
-function goalMarkets(h,a){let over=0,btts=0;for(let i=0;i<9;i++)for(let j=0;j<9;j++){let p=poisson(i,h)*poisson(j,a);if(i+j>=3)over+=p;if(i>0&&j>0)btts+=p}return [over*100,btts*100]}
-async function runPrediction(event){event.preventDefault();const btn=$('predictBtn');btn.disabled=true;btn.textContent='Calculating…';try{const body={league:$('league').value,home:$('home').value.trim(),away:$('away').value.trim(),hxg:$('hxg').value,axg:$('axg').value};const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Prediction failed');$('result').style.display='block';$('fav').textContent=d.favourite+' has the highest estimated probability';[['ph',d.home],['pd',d.draw],['pa',d.away]].forEach(([id,v])=>$(id).textContent=v.toFixed(1)+'%');[['bh',d.home],['bd',d.draw],['ba',d.away]].forEach(([id,v])=>$(id).style.width=v+'%');$('score').textContent=`Most likely score: ${d.score} · Expected goals: ${d.expected_home} – ${d.expected_away}`;$('explain').textContent=d.explanation;const [over,btts]=goalMarkets(d.expected_home,d.expected_away);$('confidenceValue').textContent=Math.max(d.home,d.draw,d.away).toFixed(1)+'%';$('goalValue').textContent=d.expected_home.toFixed(1)+' – '+d.expected_away.toFixed(1);$('overValue').textContent=over.toFixed(1)+'%';$('bttsValue').textContent=btts.toFixed(1)+'%';$('insightText').textContent=`${d.favourite} leads the 1X2 estimate. Over 2.5 goals: ${over.toFixed(1)}%; both teams to score: ${btts.toFixed(1)}%.`; }catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='Calculate probabilities →'}}
-async function importCSV(){const f=$('csv').files[0];if(!f){$('uploadMsg').textContent='Select a CSV file first.';return}const fd=new FormData();fd.append('file',f);$('uploadMsg').textContent='Importing…';try{const r=await fetch('/api/import',{method:'POST',body:fd});const d=await r.json();$('uploadMsg').textContent=d.message||d.error; if(r.ok)refreshDashboard()}catch(e){$('uploadMsg').textContent='Upload failed. Please try again.'}}
-async function refreshDashboard(){try{const [sr,orr,rr]=await Promise.all([fetch('/api/status'),fetch('/api/overview'),fetch('/api/recent')]);const s=await sr.json(),o=await orr.json(),r=await rr.json();$('status').textContent=`System: Online · ${s.historical_matches} historical matches · Prediction model: ${s.model} · Live data: ${s.live_data}. ${s.note}`;const counts=o.competitions||{};$('leagueTable').innerHTML=Object.entries(counts).map(([name,n])=>`<tr><td>${escapeHtml(name)}</td><td>${n}</td><td>${n?'Imported':'No data yet'}</td></tr>`).join('');$('recentCount').textContent=`${s.historical_matches} total`;if(r.matches.length){$('recentMatches').className='recent-list';$('recentMatches').innerHTML=r.matches.slice().reverse().map(m=>`<div class="recent-row"><span class="date">${escapeHtml(m.date)}</span><span class="teams">${escapeHtml(m.home_team)} <span style="color:#a6a6c2">vs</span> ${escapeHtml(m.away_team)}<small style="display:block;color:#8f91ad;font-weight:400">${escapeHtml(m.league)}</small></span><span class="score">${escapeHtml(m.score)}</span></div>`).join('')}else{$('recentMatches').className='empty';$('recentMatches').innerHTML='<div class="empty-icon">📂</div><b>No historical matches loaded</b><p>Import a CSV file with previous results to populate this panel.</p>'}}catch(e){$('status').textContent='Unable to reach the server. Refresh the page or check the Render service.'}}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showLeague(name,button){$('league').value=name;document.querySelectorAll('.league-tab').forEach(b=>b.classList.remove('active'));button.classList.add('active')}
-$('todayLabel').textContent=new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(new Date());refreshDashboard();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function initSelectors(){
+ $('leagueTabs').innerHTML=LEAGUES.map(l=>`<button class="league-tab ${l===selectedLeague?'active':''}" data-league="${esc(l)}">${esc(l==='All competitions'?'All':l)}</button>`).join('');
+ $('leagueTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selectedLeague=b.dataset.league;$('leagueTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));loadFixtures()}));
+ ['standingsLeague','predLeague'].forEach(id=>$(id).innerHTML=LEAGUES.slice(1).map(l=>`<option>${esc(l)}</option>`).join(''));
+ $('standingsLeague').addEventListener('change',loadStandings);
+}
+function teamMarkup(name,logo,side){return `<div class="team ${side||''}">${side==='away'?'':(logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'')}<span class="team-name">${esc(name||'TBC')}</span>${side==='away'&&logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}</div>`}
+function dateLabel(value){if(!value)return 'Schedule TBC';const d=new Date(value);return isNaN(d)?esc(value):d.toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function isLive(status){return ['1H','2H','HT','ET','P','LIVE','BT'].includes(String(status||'').toUpperCase())}
+function renderMatches(matches){
+ const list=$('matchList');$('matchCount').textContent=`${matches.length} matches`;
+ $('liveCount').textContent=matches.filter(m=>isLive(m.status)).length;
+ if(!matches.length){list.innerHTML='<div class="empty">No fixtures returned for this competition right now. The provider may have no scheduled matches or this season may not be available on your plan.</div>';return}
+ list.innerHTML=matches.map(m=>{const live=isLive(m.status),done=['FT','AET','PEN'].includes(String(m.status||'').toUpperCase()),score=m.home_goals!=null||m.away_goals!=null;
+ return `<article class="match-card"><div class="match-meta"><span>${esc(m.league||'Football')}</span><span class="${live?'live':''}">${live?'● LIVE '+(m.elapsed?m.elapsed+"'":''):done?'FULL TIME':esc(m.status||dateLabel(m.date))}</span></div><div class="teams">${teamMarkup(m.home_team,m.home_logo,'')}<div class="score">${score?`${esc(m.home_goals??0)} <small>–</small> ${esc(m.away_goals??0)}`:'<small>VS</small>'}</div>${teamMarkup(m.away_team,m.away_logo,'away')}</div><div class="match-footer"><span>${dateLabel(m.date)}</span><span>${esc(m.venue||'')}</span></div></article>`}).join('');
+}
+async function getJSON(url){const r=await fetch(url,{headers:{'Accept':'application/json'}});let d;try{d=await r.json()}catch{throw new Error('Invalid server response')}if(!r.ok)throw new Error(d.error||`Request failed (${r.status})`);return d}
+async function loadStatus(){try{const d=await getJSON('/api/status');$('historyCount').textContent=d.historical_matches??'0';const ok=d.live_data==='Connected'||d.api_configured===true;$('apiStatus').textContent=ok?'API configured':'API status limited';$('apiDot').style.background=ok?'var(--green)':'#f0b44d';}catch{$('apiStatus').textContent='Server unavailable';$('apiDot').style.background='var(--red)'}}
+async function loadFixtures(){const league=selectedLeague==='All competitions'?'':selectedLeague;$('matchList').innerHTML='<div class="empty">Loading fixtures…</div>';try{const d=await getJSON('/api/fixtures'+(league?'?league='+encodeURIComponent(league):''));renderMatches(Array.isArray(d.matches)?d.matches:[]);if(d.errors?.length)$('matchList').insertAdjacentHTML('beforeend',`<div class="notice">Some competitions could not be loaded: ${esc(d.errors.join(', '))}</div>`);const finished=(d.matches||[]).filter(m=>['FT','AET','PEN'].includes(String(m.status||'').toUpperCase())).slice(0,6);renderRecent(finished)}catch(e){$('matchList').innerHTML=`<div class="empty">${esc(e.message)}<br>Check the Render service and API connection.</div>`;$('matchCount').textContent='Unavailable'}}
+function renderRecent(matches){$('recentList').innerHTML=matches.length?matches.map(m=>`<div class="recent-item"><span>${esc(m.home_team)} <strong>${esc(m.home_goals)}–${esc(m.away_goals)}</strong> ${esc(m.away_team)}</span><span class="muted">${esc(m.league||'')}</span></div>`).join(''):'<div class="empty">No completed results in the returned fixtures.</div>'}
+async function loadStandings(){const league=$('standingsLeague').value;$('standingsTable').innerHTML='<div class="empty">Loading table…</div>';try{const d=await getJSON('/api/standings?league='+encodeURIComponent(league));const rows=d.standings||[];$('standingsTable').innerHTML=rows.length?`<table><thead><tr><th>#</th><th>Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="rank">${esc(t.rank)}</td><td><span class="table-team">${t.logo?`<img src="${esc(t.logo)}" alt="" onerror="this.style.display='none'">`:''}${esc(t.team)}</span></td><td>${esc(t.played)}</td><td>${Number(t.goals_for||0)-Number(t.goals_against||0)}</td><td><b>${esc(t.points)}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No standings available for this competition or season.</div>'}catch(e){$('standingsTable').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+function findProbabilities(d){
+ const p=d.probabilities||d.probability||d.prediction?.probabilities||d.result?.probabilities||{};
+ const pick=(...keys)=>{for(const k of keys){if(p[k]!=null)return Number(p[k]);if(d[k]!=null)return Number(d[k])}return null};
+ let h=pick('home','home_win','home_probability','home_win_probability','H'),x=pick('draw','draw_probability','D'),a=pick('away','away_win','away_probability','away_win_probability','A');
+ if(h==null&&x==null&&a==null&&d.prediction&&typeof d.prediction==='object'){const q=d.prediction;h=Number(q.home);x=Number(q.draw);a=Number(q.away)}
+ if([h,x,a].every(v=>Number.isFinite(v))){if(Math.max(h,x,a)<=1){h*=100;x*=100;a*=100}return [h,x,a]}
+ return null;
+}
+$('predictForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('predictButton');btn.disabled=true;btn.textContent='Calculating…';$('predictionOutput').innerHTML='<div class="empty">Analysing matchup…</div>';try{const payload={league:$('predLeague').value,home:$('homeTeam').value.trim(),away:$('awayTeam').value.trim()};const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Prediction request failed');const probs=findProbabilities(d);let out='<div class="prediction-result"><h3>Prediction summary</h3>';if(probs){const names=['HOME','DRAW','AWAY'];out+=probs.map((v,i)=>`<div class="prob-row"><span>${names[i]}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div><b>${v.toFixed(1)}%</b></div>`).join('')}else{out+='<div class="notice">Prediction received. Probability fields were not recognised by this display.</div>'}const score=d.predicted_score||d.score||d.prediction?.score;if(score)out+=`<div class="notice">Predicted score: <b>${esc(typeof score==='string'?score:JSON.stringify(score))}</b></div>`;const note=d.note||d.message;if(note)out+=`<div class="notice">${esc(note)}</div>`;out+='</div>';$('predictionOutput').innerHTML=out}catch(err){$('predictionOutput').innerHTML=`<div class="empty">${esc(err.message)}</div>`}finally{btn.disabled=false;btn.textContent='Generate prediction →'}});
+async function refreshAll(){await Promise.all([loadStatus(),loadFixtures(),loadStandings()])}
+initSelectors();refreshAll();
 </script>
-</body></html>
+</body>
+</html>
